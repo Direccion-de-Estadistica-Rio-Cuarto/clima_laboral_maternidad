@@ -741,9 +741,16 @@
       respuestas: datos
     };
 
+    // El cuerpo es JSON, pero se manda como text/plain: así el navegador no hace la
+    // consulta previa CORS (OPTIONS), que Google Apps Script no responde.
+    // Si el servidor contesta un JSON con ok: false, se toma como error.
     var enviar = form.dataset.endpoint
-      ? fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(respuesta) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      ? fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(respuesta) })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (texto) {
+            var j; try { j = JSON.parse(texto); } catch (e) { return; }
+            if (j && j.ok === false) throw new Error(j.error || 'rechazada');
+          })
       : Promise.resolve(console.info('[encuesta] Sin data-endpoint: respuesta generada', respuesta));
 
     var botonEnviar = form.querySelector('[data-accion="enviar"]');
