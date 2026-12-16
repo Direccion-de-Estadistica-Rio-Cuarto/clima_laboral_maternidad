@@ -29,12 +29,16 @@ Abrir `index.html` en el navegador, o servirlo de forma local:
 Las respuestas se envían en JSON por POST a la URL configurada en `data-endpoint`. Sin
 endpoint, se muestran en la consola del navegador.
 
+Para guardarlas en Google Sheets está `apps-script/Codigo.gs`: se publica como aplicación web de
+Apps Script y su URL va en `data-endpoint`. Pasos en `apps-script/LEEME.md`.
+
 ## Estructura
 - `index.html`: la encuesta.
 - `js/encuesta.js`: lógica genérica de la plantilla (validación, condicionales, envío).
 - `js/maternidad.js`: reglas propias de esta encuesta.
 - `css/`: tokens y estilos del sistema de diseño.
 - `assets/`: tipografía, escudos, íconos ODS y decreto.
+- `apps-script/`: receptor de respuestas en Google Apps Script que las guarda en Google Sheets.
 
 ## Créditos
 Dirección de Estadística, Control de Calidad y Procesos · Secretaría de Gestión y
